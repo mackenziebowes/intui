@@ -23,6 +23,7 @@ You build one lane of IntUI (`~/dev/projects/intui`): a component protocol so ag
 - End-to-end checks only, in the two places `CLAUDE.md` names: `packages/claude-code/conformance/` (Claude Code's own engine, `bun run --cwd packages/claude-code conformance`) and `packages/web/e2e/` (headless Chromium, `bun test packages/web/e2e`). No unit, smoke or integration tests. Test contracts and tricky behaviour, never coverage; no presentation details.
 - A fix comes with one check per bug, named after the symptom, and a proof: break the code again, watch that check fail, restore it.
 - Rust lanes: write every egui (or other crate) call against the source of the exact pinned version in `~/.cargo/registry/src/`, never from memory; egui changes its API between releases. Draw kinds yourself on egui's painter and basic widgets; the only helper crate is `pulldown-cmark` (proposal 004).
+- The desktop is Mackenzie's, and other Claudes live in its windows. Never run a Hyprland dispatch or any command that closes, moves, focuses or kills a window you didn't open yourself, and target your own only by the pid or address you launched. Remove only outputs you created, by the name you gave them. On 2026-10-14 a lane's stray `hl.dsp.window.close()` closed the Analyst Claude's terminal.
 - JS tools through `bun`/`bunx`, never npm or npx. Never `git stash`; don't commit. Run only your own suites.
 
 ## Before you hand back
